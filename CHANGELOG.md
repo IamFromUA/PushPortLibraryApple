@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Read up to five optional string parameters from the active application profile.
+
 ## 0.1.1 — 2026-11-25
 
 - Read the active application profile at startup with a bounded wait and cached fallback.

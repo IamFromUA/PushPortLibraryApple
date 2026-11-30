@@ -146,7 +146,7 @@ public struct PersistentState: Codable, Sendable, CustomStringConvertible {
                               language: String(locale.split(separator: "-").first ?? "en").lowercased(), locale: locale,
                               appLocales: localeOverride.map { [$0] } ?? metadata.appLocales, systemLocales: metadata.systemLocales,
                               timezone: metadata.timezone, notificationsEnabled: metadata.notificationsEnabled,
-                              pushSubscribed: subscribed, sdkVersion: "0.1.1", appVersion: metadata.appVersion,
+                              pushSubscribed: subscribed, sdkVersion: "0.2.0", appVersion: metadata.appVersion,
                               osVersion: metadata.osVersion, model: metadata.model)
         result.telemetryVersion = supplemental?.telemetryVersion ?? 0
         result.usage = supplemental?.usage

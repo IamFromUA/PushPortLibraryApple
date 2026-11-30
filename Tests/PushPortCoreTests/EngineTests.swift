@@ -53,7 +53,9 @@ final class EngineTests: XCTestCase {
     func testAppProfileColdStartOfflineAndReturnToDefault() async throws {
         let store = MemoryStore()
         let transport = FakeTransport()
-        let profile = AppProfile(id: "custom", name: "Магазин", value: "catalog")
+        let legacy = Data(#"{"id":"default","name":"Home","value":""}"#.utf8)
+        XCTAssertEqual(try JSONDecoder().decode(AppProfile.self, from: legacy).parameters, [:])
+        let profile = AppProfile(id: "custom", name: "Магазин", value: "catalog", parameters: ["1": "blue", "5": "Привет"])
         await transport.select(profile)
         let engine = try InstallationEngine(configuration: config(), store: store, transport: transport)
         let first = await engine.status()

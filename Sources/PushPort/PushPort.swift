@@ -11,7 +11,7 @@ import Network
 @MainActor
 public final class PushPort {
     public static let shared = PushPort()
-    public static let version = "0.1.1"
+    public static let version = "0.2.0"
     /// Called on the main actor; registering a callback does not replace the host notification delegate.
     public var onStatusChange: ((Status) -> Void)?
     public var onNotificationOpened: ((PushPortNotification) -> Void)?

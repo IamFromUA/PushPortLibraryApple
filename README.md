@@ -1,5 +1,7 @@
 # PushPort Apple SDK
 
+**Source version 0.2.0** adds [profile parameters](#profile-parameters-020). Published installation examples below use 0.1.1.
+
 [![Native iOS verification](https://github.com/IamFromUA/PushPortLibraryApple/actions/workflows/verify.yml/badge.svg)](https://github.com/IamFromUA/PushPortLibraryApple/actions/workflows/verify.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
@@ -118,3 +120,7 @@ SDK-side handling can also be tested on a simulator with `simctl push`; actual A
 Apache-2.0 · Copyright 2026 Oleh Yurkov · support@pushport.dev
 
 See [diagnostics, consent, images and user profiles](docs/diagnostics.md) for version 0.1.1.
+
+### Profile parameters (0.2.0)
+
+Each profile can carry up to five optional public strings, keyed by `1` through `5`. Read a slot with `profile.parameters["1"]`. A missing slot has no value. Parameters follow the selected profile, including the cached offline result.

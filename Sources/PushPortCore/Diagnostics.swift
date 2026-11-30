@@ -26,10 +26,20 @@ public struct AppProfile: Codable, Equatable, Sendable {
     public let id: String
     public let name: String
     public let value: String
-    public init(id: String = "default", name: String = "Основной", value: String = "") {
+    public let parameters: [String: String]
+    public init(id: String = "default", name: String = "Основной", value: String = "", parameters: [String: String] = [:]) {
         self.id = id
         self.name = name
         self.value = value
+        self.parameters = parameters
+    }
+
+    public init(from decoder: Decoder) throws {
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        id = try fields.decode(String.self, forKey: .id)
+        name = try fields.decode(String.self, forKey: .name)
+        value = try fields.decode(String.self, forKey: .value)
+        parameters = try fields.decodeIfPresent([String: String].self, forKey: .parameters) ?? [:]
     }
 }
 
