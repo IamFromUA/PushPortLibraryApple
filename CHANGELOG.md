@@ -2,7 +2,7 @@
 
 ## 0.2.0
 
-- Read up to five optional string parameters from the active application profile.
+- Read up to five optional named string parameters from the active application profile.
 
 ## 0.1.1 — 2026-11-25
 

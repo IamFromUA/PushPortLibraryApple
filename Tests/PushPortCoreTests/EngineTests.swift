@@ -55,7 +55,7 @@ final class EngineTests: XCTestCase {
         let transport = FakeTransport()
         let legacy = Data(#"{"id":"default","name":"Home","value":""}"#.utf8)
         XCTAssertEqual(try JSONDecoder().decode(AppProfile.self, from: legacy).parameters, [:])
-        let profile = AppProfile(id: "custom", name: "Магазин", value: "catalog", parameters: ["1": "blue", "5": "Привет"])
+        let profile = AppProfile(id: "custom", name: "Магазин", value: "catalog", parameters: ["1": "blue", "Theme-ID_2": "Привет"])
         await transport.select(profile)
         let engine = try InstallationEngine(configuration: config(), store: store, transport: transport)
         let first = await engine.status()
