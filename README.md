@@ -1,17 +1,17 @@
 # PushPort Apple SDK
 
-**Source version 0.2.0** adds [profile parameters](#profile-parameters-020). Published installation examples below use 0.1.1.
+**Version 0.2.0** adds [named profile parameters](#profile-parameters-020).
 
 [![Native iOS verification](https://github.com/IamFromUA/PushPortLibraryApple/actions/workflows/verify.yml/badge.svg)](https://github.com/IamFromUA/PushPortLibraryApple/actions/workflows/verify.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 Native Swift SDK for iOS push subscriptions, device metadata and notification interactions. Distributed as a normal Swift package. No Firebase dependency, account credentials or Google configuration files are embedded in the application.
 
-**Version: 0.1.1.** iOS 15+, Swift 5.9+. iPhone and iPad are the initial supported devices. The macOS package target is for core development/tests; macOS push delivery is not implemented. Read [server readiness](#server-readiness) and the diagnostics guide before planning production delivery.
+**Version: 0.2.0.** iOS 15+, Swift 5.9+. iPhone and iPad are the initial supported devices. The macOS package target is for core development/tests; macOS push delivery is not implemented. Read [server readiness](#server-readiness) and the diagnostics guide before planning production delivery.
 
 ## Install
 
-In Xcode, open **File → Add Package Dependencies**, paste the repository URL below, choose **Exact Version: 0.1.1**, and add the **PushPort** product to your application target:
+In Xcode, open **File → Add Package Dependencies**, paste the repository URL below, choose **Exact Version: 0.2.0**, and add the **PushPort** product to your application target:
 
 ```text
 https://github.com/IamFromUA/PushPortLibraryApple.git
@@ -20,7 +20,7 @@ https://github.com/IamFromUA/PushPortLibraryApple.git
 For a Swift package consumer, add this dependency to `Package.swift` and `.product(name: "PushPort", package: "PushPortLibraryApple")` to your iOS target:
 
 ```swift
-.package(url: "https://github.com/IamFromUA/PushPortLibraryApple.git", exact: "0.1.1")
+.package(url: "https://github.com/IamFromUA/PushPortLibraryApple.git", exact: "0.2.0")
 ```
 
 No App Store submission, CocoaPods account or private package registry is required. See the [Russian integration guide](docs/getting-started.ru.md) for the full setup.
@@ -88,9 +88,9 @@ Add a **Notification Service Extension** in Xcode, link the **PushPortNotificati
 
 For background diagnostics and consent-controlled image downloads, enable the same App Group entitlement in the app and extension and set the same `PushPortAppGroup` string in both Info.plist files. Events upload on the host app's next sync. In the 0.1.1 SDK, an extension configured with a group returns the original text while consent is pending, revoked or unreadable. The host writes the decision at startup and when consent changes. Standalone extensions can display images without a group and cannot read the host's consent. See [diagnostics](docs/diagnostics.md).
 
-The main SDK installs a forwarding `UNUserNotificationCenterDelegate`, preserving an existing host delegate. Install your own delegate **before** initialization. Alternatively use `manageNotificationDelegate: false` and call `handleNotificationResponse(_:)` from your own delegate. There is no method swizzling. In earlier 0.0.2 builds the host controls navigation. A manually forwarding host can opt in with `handleNotificationResponse(_:openDefaultLink: true)`. The 0.1.1 SDK opens a public HTTPS destination on a default tap when the host has no handler. It records `clicked` for the interaction and `link_opened` or `link_failed` for the system navigation result. This result measures handoff to iOS. A custom router can use `reportLinkResult(for:opened:)` with its actual result. See [lifecycle details](docs/architecture.md).
+The main SDK installs a forwarding `UNUserNotificationCenterDelegate`, preserving an existing host delegate. Install your own delegate **before** initialization. Alternatively use `manageNotificationDelegate: false` and call `handleNotificationResponse(_:)` from your own delegate. There is no method swizzling. In earlier 0.0.2 builds the host controls navigation. A manually forwarding host can opt in with `handleNotificationResponse(_:openDefaultLink: true)`. The 0.2.0 SDK opens a public HTTPS destination on a default tap when the host has no handler. It records `clicked` for the interaction and `link_opened` or `link_failed` for the system navigation result. This result measures handoff to iOS. A custom router can use `reportLinkResult(for:opened:)` with its actual result. See [lifecycle details](docs/architecture.md).
 
-For a custom router using the 0.1.1 SDK:
+For a custom router using the 0.2.0 SDK:
 
 ```swift
 PushPort.shared.onNotificationOpened = { notification in
@@ -119,7 +119,7 @@ SDK-side handling can also be tested on a simulator with `simctl push`; actual A
 
 Apache-2.0 · Copyright 2026 Oleh Yurkov · support@pushport.dev
 
-See [diagnostics, consent, images and user profiles](docs/diagnostics.md) for version 0.1.1.
+See [diagnostics, consent, images and user profiles](docs/diagnostics.md) for version 0.2.0.
 
 ### Profile parameters (0.2.0)
 
